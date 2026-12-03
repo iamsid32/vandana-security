@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vandana Security Solutions — CCTV installation, service &amp; AMC</title>
+  <meta name="description" content="Vandana Security Solutions by Shubham Kesari — HD, IP, analog and PTZ CCTV cameras (2–8 MP), installation, repair, AMC and accessories for homes, shops, offices and factories.">
+  <meta name="theme-color" content="#050816">
+  <meta property="og:title" content="Vandana Security Solutions — CCTV installation, service & AMC">
+  <meta property="og:description" content="Every corner. Every night. Covered. 5 years, 250+ happy customers.">
+  <meta property="og:image" content="brand/logo-horizontal-dark.png">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="brand/favicon.png">
+  <link rel="preload" href="fonts/Sora-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="fx-scan" aria-hidden="true"></div>
+  <div class="cut" id="cut" aria-hidden="true"><span id="cut-label">SWITCHING FEED</span></div>
+
+  <!-- Boot screen -->
+  <div id="boot" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <img src="brand/logo-mark.svg" alt="" class="boot-mark">
+      <div class="boot-title"><span class="rec-dot"></span><span data-i18n="boot.title">Booting cameras</span></div>
+      <div class="boot-bar"><i id="boot-fill"></i></div>
+      <div class="boot-grid" id="boot-grid"></div>
+    </div>
+  </div>
+
+  <!-- Viewfinder HUD -->
+  <div class="hud" aria-hidden="true">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="hud-bl">
+      <span class="rec"><i></i>REC</span>
+      <span id="hud-time">--:--:--</span>
+      <span class="hud-cam">CAM-07 · <span data-i18n="hud.night">NIGHT MODE</span></span>
+    </div>
+    <div class="hud-br">
+      <span>ALT <b id="hud-alt">0</b>m</span>
+      <span>HDG <b id="hud-hdg">0</b>°</span>
+      <span id="hud-pos">X 0 · Z 0</span>
+    </div>
+  </div>
+
+  <!-- DVR-style timeline (scroll progress + chapters) -->
+  <nav class="timeline" id="timeline" aria-label="Page sections">
+    <div class="tl-track"><i class="tl-fill" id="tl-fill"></i></div>
+    <div class="tl-ticks" id="tl-ticks"></div>
+  </nav>
+
+  <!-- Top bar -->
+  <header class="topbar" id="topbar">
+    <a href="#top" class="brand" aria-label="Vandana Security Solutions — home">
+      <img src="brand/logo-horizontal-dark.svg" alt="Vandana Security Solutions" width="172" height="42">
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#cameras" data-i18n="nav.cameras">Cameras</a>
+      <a href="#places" data-i18n="nav.places">Where we install</a>
+      <a href="#numbers" data-i18n="nav.numbers">Numbers</a>
+      <a href="#plan" data-i18n="nav.plan">Plan</a>
+      <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="top-actions">
+      <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="l-en">EN</span><span class="l-hi">हिं</span></button>
+      <a class="btn wa small js-wa" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 8.4c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5a6 6 0 0 0 2.9 2.5c.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.3.6-.2.9-.9 1.6-1.9 1.7-2.6.2-6-2.8-6.6-5.3-.2-.9 0-1.8.5-2.4Z"/></svg><span data-i18n="cta.whatsapp">WhatsApp us</span></a>
+      <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <!-- Floating property labels (positioned from the 3D scene) -->
+  <div id="labels" aria-hidden="true">
+    <button class="plabel" data-place="home" tabindex="-1"><i></i><span data-i18n="opt.home">Home</span></button>
+    <button class="plabel" data-place="shop" tabindex="-1"><i></i><span data-i18n="opt.shop">Shop</span></button>
+    <button class="plabel" data-place="office" tabindex="-1"><i></i><span data-i18n="opt.office">Office</span></button>
+    <button class="plabel" data-place="factory" tabindex="-1"><i></i><span data-i18n="opt.factory">Factory</span></button>
+  </div>
+
+  <main id="main">
+    <!-- 0 · HERO -->
+    <section class="sec hero" id="top" data-shot="0" data-ch="Intro">
+      <div class="wrap left">
+        <p class="eyebrow" data-reveal><span class="rec-dot"></span><span data-i18n="hero.eyebrow">CCTV installation · service · AMC</span></p>
+        <h1 class="display" data-reveal data-i18n="hero.title">Every corner.<br><em>Every night.</em><br>Covered.</h1>
+        <p class="lead" data-reveal data-i18n="hero.sub">From a single camera at home to a full factory setup — Shubham Kesari and team plan, install and look after your CCTV. Five years and counting.</p>
+        <div class="btns" data-reveal>
+          <a class="btn primary" href="#plan" data-i18n="hero.cta1">Plan my setup</a>
+          <a class="btn ghost" href="#services" data-i18n="hero.cta2">See what we do</a>
+        </div>
+        <ul class="chips" data-reveal><li>HD</li><li>IP</li><li>Analog</li><li>PTZ</li><li>2–8 MP</li></ul>
+      </div>
+      <a class="scroll-cue" href="#about"><span class="mouse"><i></i></span><span data-i18n="hero.scroll">Scroll to fly over the city</span></a>
+    </section>
+
+    <!-- 1 · ABOUT -->
+    <section class="sec" id="about" data-shot="1" data-ch="About">
+      <div class="wrap right panel" data-reveal>
+        <p class="kicker" data-i18n="about.kicker">01 · About us</p>
+        <h2 data-i18n="about.title">A trusted name<br>that <em>keeps coming back</em>.</h2>
+        <p class="body" data-i18n="about.body">Vandana Security Solutions is run by Shubham Kesari. For five years we have installed and serviced CCTV for homes, shops, offices and factories — and we keep meeting our customers long after the install, checking every problem they face.</p>
+        <div class="stats">
+          <div class="stat"><b><span data-count="5">0</span>+</b><span data-i18n="about.s1">Years of experience</span></div>
+          <div class="stat"><b><span data-count="250">0</span>+</b><span data-i18n="about.s2">Satisfied customers</span></div>
+          <div class="stat"><b>2–8<small>MP</small></b><span data-i18n="about.s3">Camera range</span></div>
+          <div class="stat"><b data-count="4">0</b><span data-i18n="about.s4">Camera types</span></div>
+        </div>
+        <div class="founder">
+          <div class="avatar">SK</div>
+          <div><b>Shubham Kesari</b><span><span data-i18n="foot.founder">Founder</span> · Vandana Security Solutions</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · SERVICES -->
+    <section class="sec" id="services" data-shot="2" data-ch="Services">
+      <div class="wrap left panel wide" data-reveal>
+        <p class="kicker" data-i18n="services.kicker">02 · What we do</p>
+        <h2 data-i18n="services.title">Install. Repair.<br><em>Look after it.</em></h2>
+        <div class="cards two" id="services-list"></div>
+      </div>
+    </section>
+
+    <!-- 3 · CAMERA TYPES + MP DEMO -->
+    <section class="sec tall" id="cameras" data-shot="3" data-ch="Cameras">
+      <div class="wrap right panel wide" data-reveal>
+        <p class="kicker" data-i18n="cameras.kicker">03 · Cameras</p>
+        <h2 data-i18n="cameras.title">The right camera<br><em>for every place.</em></h2>
+        <p class="hint" data-i18n="cameras.hint">Hover a camera — the drone focuses on it.</p>
+        <div class="cards two" id="types-list"></div>
+        <div class="mp-demo" id="mp-demo">
+          <div class="mp-head">
+            <span class="mp-live"><span class="rec-dot"></span><span data-i18n="mp.badge">Live clarity test</span></span>
+            <h3 data-i18n="mp.title">See how clear each camera really is</h3>
+            <p data-i18n="mp.sub">Tap a camera quality below and watch the number plate. Then switch between day and night.</p>
+          </div>
+          <div class="mp-stage" id="mp-stage">
+            <canvas id="mp-canvas" width="720" height="405" aria-label="Simulated CCTV frame at the selected camera quality"></canvas>
+            <div class="mp-osd"><span class="rec"><i></i>REC</span><span id="mp-osd-res">2 MP · 1920×1080</span></div>
+            <div class="mp-verdict"><b id="mp-big">2 MP</b><span class="chip no" id="mp-chip">—</span></div>
+          </div>
+          <div class="mp-step"><span class="n">1</span><span data-i18n="mp.step1">Choose camera quality</span><em class="mp-hint" data-i18n="mp.tap">Tap to compare</em></div>
+          <div class="mp-pick pulse" id="mp-pick" role="radiogroup" aria-label="Camera quality">
+            <button type="button" role="radio" data-mp="2" class="on" aria-checked="true"><i class="bars" aria-hidden="true"><b class="f"></b><b></b><b></b><b></b></i><strong>2 MP</strong><small>Full HD</small></button>
+            <button type="button" role="radio" data-mp="4" aria-checked="false"><i class="bars" aria-hidden="true"><b class="f"></b><b class="f"></b><b></b><b></b></i><strong>4 MP</strong><small>2K</small></button>
+            <button type="button" role="radio" data-mp="6" aria-checked="false"><i class="bars" aria-hidden="true"><b class="f"></b><b class="f"></b><b class="f"></b><b></b></i><strong>6 MP</strong><small>3K</small></button>
+            <button type="button" role="radio" data-mp="8" aria-checked="false"><i class="bars" aria-hidden="true"><b class="f"></b><b class="f"></b><b class="f"></b><b class="f"></b></i><strong>8 MP</strong><small>4K</small></button>
+          </div>
+          <div class="mp-step"><span class="n">2</span><span data-i18n="mp.step2">Day or night?</span></div>
+          <div class="mp-mode" id="mp-mode" role="radiogroup" aria-label="Day or night">
+            <button type="button" role="radio" data-mode="day" class="on" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span data-i18n="mp.day">Day</span></button>
+            <button type="button" role="radio" data-mode="night" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span data-i18n="mp.nightir">Night (IR)</span></button>
+          </div>
+          <div class="mp-read">
+            <div><span data-i18n="mp.plate">Number plate</span><b id="mp-plate">—</b></div>
+            <div><span data-i18n="mp.face">Face</span><b id="mp-face">—</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4–7 · WHERE WE INSTALL -->
+    <div id="places">
+      <section class="sec place" data-shot="4" data-ch="Homes" data-place="home"><div class="wrap left panel" data-reveal></div></section>
+      <section class="sec place" data-shot="5" data-ch="Shops" data-place="shop"><div class="wrap right panel" data-reveal></div></section>
+      <section class="sec place" data-shot="6" data-ch="Offices" data-place="office"><div class="wrap left panel" data-reveal></div></section>
+      <section class="sec place" data-shot="7" data-ch="Factories" data-place="factory"><div class="wrap right panel" data-reveal></div></section>
+    </div>
+
+    <!-- 8 · ACCESSORIES -->
+    <section class="sec" id="accessories" data-shot="8" data-ch="Accessories">
+      <div class="wrap left panel wide" data-reveal>
+        <p class="kicker" data-i18n="acc.kicker">05 · Accessories</p>
+        <h2 data-i18n="acc.title">Every CCTV part,<br><em>under one roof.</em></h2>
+        <p class="body" data-i18n="acc.sub">DC, BNC, HDMI, cable, PoE, monitors, hard disks, NVR, DVR — whatever you need, ask us.</p>
+        <div class="acc-grid" id="acc-list"></div>
+        <a class="btn ghost js-wa" href="#contact" data-i18n="acc.ask">Ask for rates on WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- 9 · NUMBERS -->
+    <section class="sec tall" id="numbers" data-shot="9" data-ch="Numbers">
+      <div class="wrap center panel dash" data-reveal>
+        <div class="dash-head">
+          <div>
+            <p class="kicker" data-i18n="num.kicker">06 · In numbers</p>
+            <h2 data-i18n="num.title">Every light in this city<br><em>is a protected customer.</em></h2>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><b data-count="263">0</b><span data-i18n="num.k1">Customers (2021–26)</span></div>
+            <div class="kpi"><b><span data-count="81">0</span>%</b><span data-i18n="num.k2">Customers who rate 5★</span></div>
+            <div class="kpi"><b id="kpi-visits" data-count="0">0</b><span data-i18n="num.k3">AMC visits this year</span></div>
+          </div>
+        </div>
+        <p class="sample-note js-sample" data-i18n="num.sample">Preview figures — to be updated from Vandana's own records.</p>
+        <div class="charts">
+          <article class="ch-card span2" data-chart="growth">
+            <header><h3 data-i18n="ch.growth">New customers each year</h3>
+              <div class="seg" role="group"><button class="on" data-mode="per" data-i18n="ch.growth.per">Per year</button><button data-mode="cum" data-i18n="ch.growth.cum">Running total</button></div>
+              <button class="tbl" data-i18n="ch.table">Table</button></header>
+            <div class="ch-body"><canvas></canvas></div>
+          </article>
+          <article class="ch-card" data-chart="places">
+            <header><h3 data-i18n="ch.places">Where our cameras are</h3><button class="tbl" data-i18n="ch.table">Table</button></header>
+            <div class="ch-body"><canvas></canvas></div>
+          </article>
+          <article class="ch-card" data-chart="types">
+            <header><h3 data-i18n="ch.types">Camera types we install</h3><button class="tbl" data-i18n="ch.table">Table</button></header>
+            <div class="ch-body"><canvas></canvas></div>
+          </article>
+          <article class="ch-card span2" data-chart="visits">
+            <header><h3 data-i18n="ch.visits">Visits per month in 2026</h3><button class="tbl" data-i18n="ch.table">Table</button></header>
+            <div class="ch-body"><canvas></canvas></div>
+          </article>
+          <article class="ch-card" data-chart="res">
+            <header><h3 data-i18n="ch.res">Most chosen resolution</h3><button class="tbl" data-i18n="ch.table">Table</button></header>
+            <div class="ch-body"><canvas></canvas></div>
+          </article>
+          <article class="ch-card" data-chart="rating">
+            <header><h3 data-i18n="ch.rating">Customer ratings</h3><button class="tbl" data-i18n="ch.table">Table</button></header>
+            <div class="ch-body"><canvas></canvas></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · PLANNER -->
+    <section class="sec tall" id="plan" data-shot="10" data-ch="Plan">
+      <div class="wrap center panel planner" data-reveal>
+        <div class="plan-intro">
+          <p class="kicker" data-i18n="plan.kicker">07 · Plan your setup</p>
+          <h2 data-i18n="plan.title">How many cameras<br><em>do you need?</em></h2>
+          <p class="body" data-i18n="plan.sub">Tell us about your place and get a rough estimate right away. Shubham confirms the final plan after seeing the site.</p>
+        </div>
+        <div class="plan-grid">
+          <form class="plan-form" id="plan-form" onsubmit="return false">
+            <fieldset><legend data-i18n="plan.type">Place</legend>
+              <div class="seg big" id="plan-type">
+                <button type="button" data-v="home" class="on" data-i18n="opt.home">Home</button>
+                <button type="button" data-v="shop" data-i18n="opt.shop">Shop</button>
+                <button type="button" data-v="office" data-i18n="opt.office">Office</button>
+                <button type="button" data-v="factory" data-i18n="opt.factory">Factory</button>
+              </div>
+            </fieldset>
+            <label class="field"><span data-i18n="plan.area">Area (sq ft)</span><b id="v-area">1,200</b>
+              <input type="range" id="plan-area" min="0" max="1000" step="1" value="380" aria-label="Area in square feet"></label>
+            <div class="row2">
+              <label class="field"><span data-i18n="plan.floors">Floors</span><b id="v-floors">2</b>
+                <input type="range" id="plan-floors" min="1" max="8" step="1" value="2"></label>
+              <label class="field"><span data-i18n="plan.gates">Gates / entrances</span><b id="v-gates">1</b>
+                <input type="range" id="plan-gates" min="1" max="8" step="1" value="1"></label>
+            </div>
+            <fieldset><legend data-i18n="plan.days">Keep recordings for</legend>
+              <div class="seg" id="plan-days"><button type="button" data-v="7">7d</button><button type="button" data-v="15" class="on">15d</button><button type="button" data-v="30">30d</button></div>
+            </fieldset>
+            <fieldset><legend data-i18n="plan.mp">Camera quality</legend>
+              <div class="seg" id="plan-mp"><button type="button" data-v="2" class="on">2 MP</button><button type="button" data-v="4">4 MP</button><button type="button" data-v="6">6 MP</button><button type="button" data-v="8">8 MP</button></div>
+            </fieldset>
+            <label class="switch"><input type="checkbox" id="plan-outdoor" checked><span></span><em data-i18n="plan.outdoor">Also cover the outside boundary</em></label>
+          </form>
+          <div class="plan-out">
+            <svg id="plan-svg" viewBox="0 0 340 230" role="img" aria-label="Top-down sketch of the suggested camera layout"></svg>
+            <div class="plan-res">
+              <div class="big"><b id="r-cams">0</b><span data-i18n="plan.r.cams">Cameras</span></div>
+              <div><span data-i18n="plan.r.indoor">Indoor</span><b id="r-in">0</b></div>
+              <div><span data-i18n="plan.r.outdoor">Outdoor</span><b id="r-out">0</b></div>
+              <div><span data-i18n="plan.r.rec">Recorder</span><b id="r-rec">—</b></div>
+              <div><span data-i18n="plan.r.hdd">Hard disk</span><b id="r-hdd">—</b></div>
+              <div class="mix"><span data-i18n="plan.r.mix">Suggested mix</span><b id="r-mix">—</b></div>
+            </div>
+            <a class="btn primary js-plan-wa" href="#contact" data-i18n="plan.send">Send this plan on WhatsApp</a>
+            <p class="fine" data-i18n="plan.note">Rough estimate only. The real count is fixed after a site visit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · PROCESS -->
+    <section class="sec" id="process" data-shot="11" data-ch="How we work">
+      <div class="wrap right panel" data-reveal>
+        <p class="kicker" data-i18n="proc.kicker">08 · How we work</p>
+        <h2 data-i18n="proc.title">From the first call<br><em>to years of care.</em></h2>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </section>
+
+    <!-- 12 · REVIEWS -->
+    <section class="sec tall" id="reviews" data-shot="12" data-ch="Reviews">
+      <div class="wrap center reviews" data-reveal>
+        <div class="rev-head panel">
+          <div>
+            <p class="kicker" data-i18n="rev.kicker">09 · What customers say</p>
+            <h2 data-i18n="rev.title">250+ customers.<br><em>Most call us again.</em></h2>
+          </div>
+          <div class="rev-side">
+            <div class="avg"><b id="avg-rating">4.9</b><span class="stars" id="avg-stars"></span></div>
+            <div class="clients"><span data-i18n="rev.clients">Trusted by</span><div id="clients"></div></div>
+          </div>
+        </div>
+        <div class="seg rev-filter" id="rev-filter">
+          <button class="on" data-f="all" data-i18n="rev.all">All</button><button data-f="install" data-i18n="rev.install">Installation</button><button data-f="repair" data-i18n="rev.repair">Repair</button><button data-f="amc" data-i18n="rev.amc">AMC</button>
+        </div>
+        <div class="marquee" id="marq-a"><div class="track"></div></div>
+        <div class="marquee rev" id="marq-b"><div class="track"></div></div>
+      </div>
+    </section>
+
+    <!-- 13 · CONTACT -->
+    <section class="sec" id="contact" data-shot="13" data-ch="Contact">
+      <div class="wrap left panel wide" data-reveal>
+        <p class="kicker" data-i18n="contact.kicker">10 · Contact</p>
+        <h2 data-i18n="contact.title">Let's secure<br><em>your place.</em></h2>
+        <p class="body" data-i18n="contact.sub">Call, WhatsApp or fill the form — Shubham replies personally.</p>
+        <div class="contact-grid">
+          <ul class="contact-list">
+            <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><span data-i18n="contact.phone">Phone</span><b id="c-phone"></b></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1-1.3 1.8.8c-.3 1-1.2 1.8-2.3 1.7C10.8 15.4 8.4 13 8.2 9.8 8.1 8.7 8.9 7.8 10 7.5l.8 1.8Z"/></svg></span><div><span data-i18n="contact.wa">WhatsApp</span><b id="c-wa"></b></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><span data-i18n="contact.addr">Address</span><b id="c-addr"></b></div></li>
+          </ul>
+          <form class="cform" id="cform" novalidate>
+            <label><span data-i18n="form.name">Your name</span><input name="name" autocomplete="name" placeholder="Rahul Sharma"><em class="err" data-for="name"></em></label>
+            <label><span data-i18n="form.phone">Mobile number</span><input name="phone" inputmode="tel" autocomplete="tel" placeholder="98765 43210"><em class="err" data-for="phone"></em></label>
+            <label><span data-i18n="form.type">Place</span>
+              <select name="type"><option value="home" data-i18n="opt.home">Home</option><option value="shop" data-i18n="opt.shop">Shop</option><option value="office" data-i18n="opt.office">Office</option><option value="factory" data-i18n="opt.factory">Factory</option></select></label>
+            <label class="full"><span data-i18n="form.msg">What do you need?</span><textarea name="msg" rows="3" placeholder="4 cameras for my shop + 15 days recording"></textarea></label>
+            <button class="btn primary full" type="submit" data-i18n="form.send">Send message</button>
+            <p class="form-note" id="form-note" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="brand/logo-horizontal-dark.svg" alt="Vandana Security Solutions" width="200" height="49">
+    <p data-i18n="foot.tag">Your place, watched over — day and night.</p>
+    <p class="muted"><span data-i18n="foot.founder">Founder</span>: Shubham Kesari · © <span id="year">2026</span> Vandana Security Solutions</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
