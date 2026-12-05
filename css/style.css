@@ -552,3 +552,27 @@ h1 em, h2 em { text-shadow: none; filter: drop-shadow(0 3px 14px rgba(0, 0, 0, .
 .cut span { position: relative; font-family: var(--mono); font-size: 12px; letter-spacing: .3em; color: var(--cyan); }
 @keyframes static { 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } }
 @media (prefers-reduced-motion: reduce) { .cut::before { animation: none; } }
+
+/* customer references (replaces the old review marquee) */
+.refs { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ref { padding: 18px; border-radius: 18px; background: rgba(6, 11, 30, .86); border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ref.client { border-color: rgba(255, 181, 71, .55); background: linear-gradient(160deg, rgba(255, 181, 71, .12), rgba(6, 11, 30, .9) 55%); }
+.ref .who { display: flex; align-items: center; gap: 12px; }
+.ref .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 18px; background: #16285c; border: 1px solid var(--line2); flex: none; }
+.ref.client .av { background: rgba(255, 181, 71, .2); border-color: rgba(255, 181, 71, .6); color: #ffd48a; }
+.ref .who b { display: block; font-size: 17px; }
+.ref .who span { font-size: 13px; color: var(--muted); }
+.ref .num { font-family: var(--mono); font-size: 17px; color: var(--cyan); letter-spacing: .02em; }
+.ref .acts { display: flex; gap: 8px; }
+.ref .acts .btn { flex: 1; padding: 9px 10px; }
+@media (max-width: 1100px) { .refs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .refs { grid-template-columns: 1fr; } }
+
+.contact-list b.mono { font-family: var(--mono); letter-spacing: .03em; }
+.brands { margin: -6px 0 20px; }
+.brands > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.brands div { display: flex; flex-wrap: wrap; gap: 8px; }
+.brands i { font-style: normal; font-family: var(--display); font-weight: 600; font-size: 14px; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line2); background: rgba(255, 255, 255, .04); }
+.foot-addr { max-width: 640px; }
+/* contact cards: 2 × 2 on wide panels so the address has room */
+.contact-list { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

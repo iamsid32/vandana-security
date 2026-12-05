@@ -1,5 +1,5 @@
 import { createScene } from './scene.js';
-import { BUSINESS, SAMPLE_MODE, SERVICES, CAMERA_TYPES, PLACES, ACCESSORIES, PROCESS, CLIENTS, CHARTS, TESTIMONIALS, HI } from './data.js';
+import { BUSINESS, SERVICES, CAMERA_TYPES, PLACES, ACCESSORIES, PROCESS, CLIENTS, CHARTS, REFERENCES, HI } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,7 +14,7 @@ const fmt = (n) => Math.round(n).toLocaleString('en-IN');
 const EN = {
   'places.kicker': '04 · Where we install', 'places.typical': 'cameras, typically',
   'mp.yes': 'Clear', 'mp.maybe': 'A bit blurry', 'mp.no': 'Not readable',
-  'contact.soon': 'Coming soon', 'rev.sample': 'Sample', 'ch.customers': 'customers',
+  'contact.soon': 'Coming soon', 'ref.customer': 'Our customer', 'ref.client': 'Our client', 'ref.call': 'Call', 'ch.customers': 'customers',
   'form.err.name': 'Enter your name', 'form.err.phone': 'Enter a 10-digit mobile number',
   'form.pending': 'Thanks! Once the WhatsApp number is added, this form will send your message straight to WhatsApp.',
   'plan.added': 'Plan added to the form below.', 'contact.chat': 'Chat on WhatsApp', 'form.opened': 'Opening WhatsApp with your message…', 'mix.dome': 'dome', 'mix.bullet': 'bullet', 'mix.ptz': 'PTZ',
@@ -93,7 +93,10 @@ function renderAll() {
   const soon = `<b class="soon">${t('contact.soon')}</b>`;
   $('#c-phone').outerHTML = BUSINESS.phone ? `<b id="c-phone"><a href="tel:${BUSINESS.phone.replace(/\s/g, '')}">${BUSINESS.phone}</a></b>` : soon.replace('<b', '<b id="c-phone"');
   $('#c-wa').outerHTML = BUSINESS.whatsapp ? `<b id="c-wa"><a class="js-wa" href="#" target="_blank" rel="noopener">${t('contact.chat')} →</a></b>` : soon.replace('<b', '<b id="c-wa"');
-  $('#c-addr').outerHTML = L(BUSINESS.address) ? `<b id="c-addr">${L(BUSINESS.address)}</b>` : soon.replace('<b', '<b id="c-addr"');
+  $('#c-addr').outerHTML = L(BUSINESS.address) ? `<b id="c-addr"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.mapQuery)}" target="_blank" rel="noopener">${L(BUSINESS.address)}</a></b>` : soon.replace('<b', '<b id="c-addr"');
+  $('#c-gst').textContent = BUSINESS.gst;
+  $('#foot-addr').textContent = L(BUSINESS.address);
+  $('#brands').innerHTML = BUSINESS.brands.map((b) => `<i>${b}</i>`).join('');
   renderReviews();
   bindTypes();
 }
@@ -106,28 +109,25 @@ function applyLang() {
 }
 $('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'hi' : 'en'; localStorage.setItem('vss-lang', lang); applyLang(); });
 
-// ── Reviews ──
-let revFilter = 'all';
+// ── Customer references (real people, first name + number, shared with permission) ──
+const REF_ASK = {
+  en: 'Hi, I got your number from the Vandana Security Solutions website. How was their CCTV work for you?',
+  hi: 'नमस्ते, मुझे आपका नंबर Vandana Security Solutions की वेबसाइट से मिला। उनका CCTV का काम आपके यहाँ कैसा रहा?',
+};
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>';
+const CALL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
 function renderReviews() {
-  const list = TESTIMONIALS.filter((r) => revFilter === 'all' || r.tag === revFilter);
-  const card = (r) => `<figure class="tcard">${SAMPLE_MODE ? `<span class="sample-tag">${t('rev.sample')}</span>` : ''}
-    <div class="st">${'★'.repeat(r.s)}${'☆'.repeat(5 - r.s)}</div><q>${r.q}</q>
-    <figcaption class="who"><span class="av">${r.n.split(' ').map((w) => w[0]).join('')}</span><div><b>${r.n}</b><span>${L(r.r)}</span></div></figcaption></figure>`;
-  const half = Math.ceil(list.length / 2);
-  const rows = list.length > 4 ? [list.slice(0, half), list.slice(half)] : [list, list];
-  ['#marq-a', '#marq-b'].forEach((id, i) => {
-    let row = rows[i]; while (row.length < 5) row = row.concat(row);
-    const tr = $(`${id} .track`); tr.innerHTML = row.map(card).join('') + row.map(card).join('');
-    tr.style.setProperty('--dur', `${row.length * 9}s`);
-  });
-  const avg = TESTIMONIALS.reduce((a, r) => a + r.s, 0) / TESTIMONIALS.length;
-  $('#avg-rating').textContent = avg.toFixed(1);
-  $('#avg-stars').textContent = '★★★★★';
+  $('#refs').innerHTML = REFERENCES.map((r) => `
+    <article class="ref${r.client ? ' client' : ''}">
+      <div class="who"><span class="av">${r.name[0]}</span>
+        <div><b>${r.name}</b><span>${r.client ? `${t('ref.client')} · ${r.org}` : t('ref.customer')}</span></div></div>
+      <a class="num" href="tel:+${r.phone}">${r.show}</a>
+      <div class="acts">
+        <a class="btn small ghost" href="tel:+${r.phone}">${CALL_ICON}<span>${t('ref.call')}</span></a>
+        <a class="btn small wa" href="https://wa.me/${r.phone}?text=${encodeURIComponent(REF_ASK[lang])}" target="_blank" rel="noopener">${WA_ICON}<span>WhatsApp</span></a>
+      </div>
+    </article>`).join('');
 }
-$('#rev-filter').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  revFilter = b.dataset.f; $$('#rev-filter button').forEach((x) => x.classList.toggle('on', x === b)); renderReviews();
-});
 
 // ── Camera-type hover → drone focus ──
 function bindTypes() {
@@ -239,9 +239,7 @@ const cio = new IntersectionObserver((es) => es.forEach((e) => {
   requestAnimationFrame(step);
 }), { threshold: 0.6 });
 const visitsTotal = CHARTS.amcVisits.reduce((a, b) => a + b, 0);
-$('#kpi-visits').dataset.count = visitsTotal;
 $$('[data-count]').forEach((el) => cio.observe(el));
-if (!SAMPLE_MODE) $$('.js-sample').forEach((el) => el.remove());
 
 // ── Camera clarity test: 2 / 4 / 6 / 8 MP, day / night ──
 const MPS = [2, 4, 6, 8], RES = { 2: '1920×1080', 4: '2560×1440', 6: '3072×2048', 8: '3840×2160' };

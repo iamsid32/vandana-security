@@ -5,18 +5,20 @@
 
 export const BUSINESS = {
   name: 'Vandana Security Solutions',
-  owner: 'Shubham Kesari',
+  owner: 'Shubham Keshari',
   years: 5,
   customers: 250, // "250+" — from Shubham's own voice note (250–300 satisfied customers)
   phone: '+91 96969 64134',
   whatsapp: '919696964134', // digits only, with country code — WhatsApp is on the same number
   email: '',
-  address: { en: '', hi: '' }, // to be added
+  address: { en: 'Shri Ram Balaji Bhawan, Dinapur Road – Khalispur Chauraha, Varanasi', hi: 'श्री राम बालाजी भवन, दिनापुर रोड – खालिसपुर चौराहा के बीच, वाराणसी' },
+  mapQuery: 'Shri Ram Balaji Bhawan, Dinapur Road, Khalispur Chauraha, Varanasi',
+  gst: '09DLYPK7446G1Z9', // from his visiting card; check digit verified
+  brands: ['Hikvision', 'Dahua', 'CP Plus', 'Prama'], // printed on his card
 };
 
-// While true, sample testimonials show a "Sample" tag and the charts show a
-// "preview figures" note. Switch to false only after real data is filled in.
-export const SAMPLE_MODE = true;
+// Kept for reference; nothing on the site uses it now.
+export const SAMPLE_MODE = false;
 
 export const SERVICES = [
   {
@@ -132,21 +134,19 @@ export const CHARTS = {
   rating: { labels: ['5 ★', '4 ★', '3 ★', '2 ★ or less'], labelsHi: ['5 ★', '4 ★', '3 ★', '2 ★ या कम'], values: [81, 15, 3, 1] },
 };
 
-// ── Testimonials — SAMPLE text for the preview. ──
-// Replace with real customer reviews (WhatsApp / Google) before the site goes live.
-export const TESTIMONIALS = [
-  { n: 'Rakesh Gupta', r: { en: 'Shop owner', hi: 'दुकानदार' }, s: 5, tag: 'install', q: 'Shubham bhai ne 4 camera lagaye, wiring itni saaf ki dukaan ki shobha nahi bigdi. Phone pe live dekh leta hoon.' },
-  { n: 'Neha Srivastava', r: { en: 'Homeowner', hi: 'गृहस्वामी' }, s: 5, tag: 'install', q: 'Very polite and on time. He explained the mobile app to my parents patiently — that mattered to us.' },
-  { n: 'Imran Qureshi', r: { en: 'Warehouse manager', hi: 'गोदाम मैनेजर' }, s: 5, tag: 'amc', q: 'AMC ke baad se ek bhi camera band nahi mila. Har mahine aate hain, sab check karte hain.' },
-  { n: 'Ankit Verma', r: { en: 'Office admin', hi: 'ऑफ़िस एडमिन' }, s: 5, tag: 'install', q: '16 IP cameras across three floors, all on one NVR. Clean job, fair price, zero drama.' },
-  { n: 'Sunita Devi', r: { en: 'Homeowner', hi: 'गृहस्वामी' }, s: 5, tag: 'repair', q: 'Raat ko DVR band ho gaya tha, agle din subah hi aa gaye. Bahut bharosemand ladka hai.' },
-  { n: 'Manoj Yadav', r: { en: 'Factory owner', hi: 'फ़ैक्ट्री मालिक' }, s: 5, tag: 'amc', q: 'PTZ camera se poora yard ek screen pe dikh jata hai. Shubham ji ki salah sahi nikli.' },
-  { n: 'Priya Singh', r: { en: 'Boutique owner', hi: 'बुटीक मालिक' }, s: 4, tag: 'install', q: 'Good quality cameras and honest advice — he told me I did not need the costliest model.' },
-  { n: 'Deepak Tiwari', r: { en: 'Clinic owner', hi: 'क्लिनिक मालिक' }, s: 5, tag: 'repair', q: 'Purana setup kisi aur ne lagaya tha, kharab pada tha. Inhone theek karke HD me upgrade kar diya.' },
-  { n: 'Vikas Jaiswal', r: { en: 'Petrol pump manager', hi: 'पेट्रोल पंप मैनेजर' }, s: 5, tag: 'amc', q: 'Night vision is very clear, number plates are readable. Service is quick whenever we call.' },
-  { n: 'Saurabh Mishra', r: { en: 'Homeowner', hi: 'गृहस्वामी' }, s: 5, tag: 'install', q: 'Ghar ke bahar 3 camera lage, mummy-papa ab safe feel karte hain. Thank you Shubham bhai.' },
-  { n: 'Farhan Ali', r: { en: 'Mobile shop owner', hi: 'मोबाइल शॉप मालिक' }, s: 5, tag: 'repair', q: 'Hard disk kharab ho gayi thi, same din nayi lagakar recording chalu kar di.' },
-  { n: 'Alok Pandey', r: { en: 'School office', hi: 'स्कूल ऑफ़िस' }, s: 5, tag: 'amc', q: 'Professional and respectful with staff. Their yearly AMC keeps everything running.' },
+// ── Customer references — real people who agreed (via Shubham) to have their first name
+// and number on the site, so new customers can call and ask about the work.
+// No review text: they have not written one. Add quotes only when a customer sends their own words.
+export const REFERENCES = [
+  { name: 'Vikas', phone: '917082408199', show: '+91 70824 08199', org: 'Bharat Finance', client: true },
+  { name: 'Charan', phone: '919919130314', show: '+91 99191 30314' },
+  { name: 'Saurabh', phone: '918318415719', show: '+91 83184 15719' },
+  { name: 'Rahib', phone: '916393824972', show: '+91 63938 24972' },
+  { name: 'Chotu', phone: '918423842400', show: '+91 84238 42400' },
+  { name: 'Abhishek', phone: '919565647461', show: '+91 95656 47461' },
+  { name: 'Aadi', phone: '917052570566', show: '+91 70525 70566' },
+  { name: 'Shivam', phone: '918400745683', show: '+91 84007 45683' },
+  { name: 'Shiva', phone: '918382991514', show: '+91 83829 91514' },
 ];
 
 // ── Hindi text for the fixed parts of the page (English is in index.html). ──
@@ -173,8 +173,8 @@ export const HI = {
   'places.kicker': '04 · कहाँ लगाते हैं', 'places.typical': 'आम तौर पर कैमरे',
   'acc.kicker': '05 · एक्सेसरीज़', 'acc.title': 'CCTV का हर सामान,<br><em>एक ही जगह।</em>', 'acc.sub': 'DC, BNC, HDMI, केबल, PoE, मॉनिटर, हार्ड डिस्क, NVR, DVR — जो भी चाहिए, हमसे पूछिए।', 'acc.ask': 'रेट WhatsApp पर पूछें',
   'num.kicker': '06 · आँकड़े', 'num.title': 'शहर की हर रोशनी<br><em>एक सुरक्षित ग्राहक।</em>',
-  'num.sample': 'प्रीव्यू आँकड़े — Vandana के असली रिकॉर्ड से अपडेट होंगे।',
-  'num.k1': 'ग्राहक (2021–26)', 'num.k2': 'ग्राहक जो 5★ देते हैं', 'num.k3': 'इस साल AMC विज़िट',
+  'num.sample': 'अनुमानित आँकड़े।',
+  'num.k1': 'संतुष्ट ग्राहक', 'num.k2': 'ग्राहक जिनसे आप सीधे बात कर सकते हैं', 'num.k3': 'साल का अनुभव',
   'ch.growth': 'हर साल नए ग्राहक', 'ch.growth.per': 'हर साल', 'ch.growth.cum': 'कुल जोड़',
   'ch.places': 'कैमरे कहाँ लगे हैं', 'ch.types': 'कौन से कैमरे लगाते हैं', 'ch.visits': '2026 में हर महीने विज़िट',
   'ch.res': 'सबसे ज़्यादा चुना गया रेज़ोल्यूशन', 'ch.rating': 'ग्राहकों की रेटिंग', 'ch.table': 'टेबल', 'ch.chart': 'ग्राफ़',
@@ -184,12 +184,15 @@ export const HI = {
   'plan.r.cams': 'कैमरे', 'plan.r.indoor': 'अंदर', 'plan.r.outdoor': 'बाहर', 'plan.r.rec': 'रिकॉर्डर', 'plan.r.hdd': 'हार्ड डिस्क', 'plan.r.mix': 'सुझाया गया मिक्स',
   'plan.send': 'यह प्लान WhatsApp पर भेजें', 'plan.note': 'यह सिर्फ़ मोटा अंदाज़ा है। असली गिनती साइट विज़िट के बाद तय होगी।',
   'proc.kicker': '08 · कैसे काम करते हैं', 'proc.title': 'पहली कॉल से<br><em>सालों की देखभाल तक।</em>',
-  'rev.kicker': '09 · ग्राहक क्या कहते हैं', 'rev.title': '250+ ग्राहक।<br><em>ज़्यादातर दोबारा बुलाते हैं।</em>',
+  'rev.kicker': '09 · हमारे ग्राहकों से पूछिए', 'rev.title': 'हमारी बात मत मानिए —<br><em>हमारे ग्राहकों से पूछिए।</em>',
+  'rev.sub': 'इन ग्राहकों ने अपना नंबर साझा करने की अनुमति दी है। कॉल या WhatsApp करके पूछिए कि हमारा काम कैसा रहा।',
+  'ref.customer': 'हमारे ग्राहक', 'ref.client': 'हमारे क्लाइंट', 'ref.call': 'कॉल करें',
   'rev.clients': 'भरोसा करते हैं', 'rev.sample': 'सैंपल',
   'rev.all': 'सभी', 'rev.install': 'इंस्टॉलेशन', 'rev.repair': 'रिपेयर', 'rev.amc': 'AMC',
   'contact.kicker': '10 · संपर्क', 'contact.title': 'चलिए आपकी जगह<br><em>सुरक्षित करें।</em>',
   'contact.sub': 'कॉल करें, WhatsApp करें या फ़ॉर्म भरें — शुभम खुद जवाब देंगे।',
-  'contact.phone': 'फ़ोन', 'contact.wa': 'WhatsApp', 'contact.addr': 'पता', 'contact.soon': 'जल्द जोड़ा जाएगा',
+  'contact.phone': 'फ़ोन', 'contact.wa': 'WhatsApp', 'contact.addr': 'पता', 'contact.gst': 'GSTIN',
+  'acc.brands': 'इन ब्रांड के कैमरे हम लगाते और बेचते हैं', 'foot.addr': 'पता', 'contact.soon': 'जल्द जोड़ा जाएगा',
   'form.name': 'आपका नाम', 'form.phone': 'मोबाइल नंबर', 'form.type': 'जगह', 'form.msg': 'क्या चाहिए?', 'form.send': 'मैसेज भेजें',
   'form.err.name': 'अपना नाम लिखिए', 'form.err.phone': '10 अंकों का मोबाइल नंबर लिखिए',
   'form.pending': 'धन्यवाद! WhatsApp नंबर जुड़ते ही यह फ़ॉर्म सीधा WhatsApp पर मैसेज भेजेगा।',
